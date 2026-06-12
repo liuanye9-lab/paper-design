@@ -11,3 +11,79 @@ body {
   color: var(--foreground);
   background: var(--background);
 }
+
+/* ============== Print Styles ============== */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  /* Hide interactive elements */
+  nav,
+  .fixed,
+  .print\:hidden,
+  button,
+  [role="button"],
+  .scroll-indicator {
+    display: none !important;
+  }
+
+  /* No shadows or blurs */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Background */
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page breaks — only for major sections */
+  section[id] {
+    page-break-before: auto;
+    break-before: auto;
+  }
+
+  section[id="project-chapters"] > section {
+    page-break-before: auto;
+    break-before: auto;
+  }
+
+  /* Don't break images */
+  img {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    max-width: 100% !important;
+  }
+
+  /* High contrast text */
+  h1, h2, h3, h4, h5, h6, p, span, a {
+    color: #111111 !important;
+  }
+
+  /* Remove hover/transition effects but preserve static transforms */
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Allow overflow to be visible for horizontal scroll content */
+  .overflow-x-auto {
+    overflow-x: visible !important;
+  }
+
+  /* Paper background for specific sections */
+  .print-spread {
+    page-break-after: always !important;
+    break-after: page !important;
+    width: 210mm;
+    min-height: 297mm;
+  }
+}
